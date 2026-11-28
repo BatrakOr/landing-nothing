@@ -1,0 +1,9 @@
+section#categories.c-section.c-categories.c-page__section.c-page__section--categories
+  .o-container
+    .o-grid
+      h2.c-section__title.c-categories__heading Browse Nothing products by category
+    ul.c-categories__list
+      each category in categories
+        +category-card(category)
+    .o-grid.c-categories__footer
+      a.c-button.c-categories__button(href='#products') View all
