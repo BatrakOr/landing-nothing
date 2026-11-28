@@ -1,0 +1,72 @@
+mixin picture(name, alt, width, height, sizes = '100vw', imgClass = '', isLcp = false)
+  -
+    const base = `/src/assets/images/${name}`;
+    const widths = [400, 800, 1400];
+    const makeSrcSet = (ext) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+
+    const avifSet = makeSrcSet('avif');
+    const webpSet = makeSrcSet('webp');
+    const pngSet = makeSrcSet('png');
+
+  picture
+    source(srcset=avifSet, sizes=sizes, type='image/avif')
+    source(srcset=webpSet, sizes=sizes, type='image/webp')
+    img(
+      class=imgClass,
+      src=`${base}-800.png`,
+      srcset=pngSet,
+      sizes=sizes,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=isLcp ? null : 'lazy',
+      fetchpriority=isLcp ? 'high' : null
+    )
+
+mixin art-picture(sources, dimensions, alt, pictureClass = '', imgClass = '', isLcp = false)
+  -
+    const imgBase = '/src/assets/images/';
+    const formats = [
+      { ext: 'avif', type: 'image/avif' },
+      { ext: 'webp', type: 'image/webp' },
+      { ext: 'png', type: null }
+    ];
+
+    const buildSources = (key, media = null) => {
+      const path = `${imgBase}${sources[key]}`;
+      const { width, height } = dimensions[key];
+      return formats.map((fmt) => ({
+        media,
+        srcset: `${path}.${fmt.ext}`,
+        width,
+        height,
+        type: fmt.type
+      }));
+    };
+
+    const artSources = [
+      ...buildSources('desktop', '(min-width: 1260px)'),
+      ...buildSources('tablet', '(min-width: 744px)'),
+      ...buildSources('mobile')
+    ];
+
+    const mobPath = `${imgBase}${sources.mobile}`;
+
+  picture(class=pictureClass)
+    each item in artSources
+      source(
+        media=item.media,
+        srcset=item.srcset,
+        width=item.width,
+        height=item.height,
+        type=item.type
+      )
+    img(
+      class=imgClass,
+      src=`${mobPath}.png`,
+      alt=alt,
+      width=dimensions.mobile.width,
+      height=dimensions.mobile.height,
+      loading=isLcp ? null : 'lazy',
+      fetchpriority=isLcp ? 'high' : null
+    )

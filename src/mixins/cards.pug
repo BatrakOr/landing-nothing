@@ -1,0 +1,28 @@
+include ./pictures
+
+mixin product-card(item)
+  -
+    const imageClasses = [
+      'c-product-card__image-file',
+      item.modifier && `c-product-card__image-file--${item.modifier}`
+    ].filter(Boolean).join(' ');
+
+  li.c-recommended__item
+    article.c-product-card
+      .c-product-card__image
+        +picture(item.image, item.title, 600, 600, item.sizes, imageClasses)
+      h3.c-product-card__title= item.title
+      p.c-product-card__desc
+        if item.intro
+          span.c-product-card__intro= `${item.intro} `
+        = item.description
+      p.c-product-card__price= item.price
+
+mixin category-card(category)
+  li.c-categories__item
+    article.c-category
+      .o-grid.c-category__gallery
+        each photo in category.photos
+          - const mediaClass = `c-category__media c-category__media--${photo.slot}`;
+          +art-picture(photo.sources, photo.dimensions, photo.alt, mediaClass, 'c-category__image')
+      h3.c-category__title= category.title
