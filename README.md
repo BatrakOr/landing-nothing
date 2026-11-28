@@ -7,8 +7,8 @@ README
 Лабораторна робота №10 «CSS-методології та робочий процес верстки».
 
 - **Варіант:** 2 — Nothing, методологія **BEM + ITCSS**
-- **Макет:**
-- **Демо:**
+- **Макет:** https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6802-139&p=f&t=d1XnaA51BUX14HKE-0
+- **Демо:** https://batrakor.github.io/landing-nothing/
 
 ## Стек
 
