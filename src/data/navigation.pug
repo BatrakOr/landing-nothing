@@ -1,0 +1,37 @@
+-
+  const phoneNumber = '+1 234 555-55-55';
+  const phoneHref = 'tel:+12345555555';
+  const contactEmail = 'hello@nothing.com';
+  const addressLines = ['400 first ave.', 'suite 700', 'Minneapolis, MN 55401'];
+  const mapsQuery = encodeURIComponent(addressLines.join(' ').replace(/\./g, ''));
+
+  const menuLinks = [
+    { label: 'Products', href: '#products' },
+    { label: 'Store', href: '#categories' },
+    { label: 'Login', href: '#contact' },
+    { label: 'Cart(0)', href: '#products' }
+  ];
+
+  const headerPhone = {
+    display: phoneNumber,
+    href: phoneHref
+  };
+
+  const contactDetails = [
+    {
+      label: 'Phone',
+      value: '+1 234 5555-55-55',
+      href: phoneHref
+    },
+    {
+      label: 'Email',
+      value: contactEmail,
+      href: `mailto:${contactEmail}`
+    },
+    {
+      label: 'Address',
+      lines: addressLines,
+      href: `https://maps.google.com/?q=${mapsQuery}`,
+      external: true
+    }
+  ];

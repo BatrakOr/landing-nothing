@@ -1,0 +1,106 @@
+-
+  // 1. Выносим повторяющиеся настройки сеток и брейкпоинтов
+  const gridPresets = {
+    wide: {
+      sizes: '(min-width: 1260px) 672px, (min-width: 744px) 392px, calc(50vw - 30px)',
+      dimensions: {
+        mobile: { width: 130, height: 130 },
+        tablet: { width: 392, height: 184 },
+        desktop: { width: 672, height: 324 }
+      }
+    },
+    narrow: {
+      sizes: '(min-width: 1260px) 324px, (min-width: 744px) 184px, calc(50vw - 30px)',
+      dimensions: {
+        mobile: { width: 130, height: 130 },
+        tablet: { width: 184, height: 184 },
+        desktop: { width: 324, height: 324 }
+      }
+    }
+  };
+
+  const productSizes = '(min-width: 1260px) 324px, (min-width: 744px) 600px, calc(100vw - 40px)';
+
+  // Хелпер для сборки объекта фото без дублирования размеров
+  const makePhoto = (slot, sources, alt = '') => ({
+    slot,
+    alt,
+    ...gridPresets[slot],
+    sources
+  });
+
+  // 2. Основные данные
+  const pageTitle = 'Nothing — Bring joy back to the everyday';
+  const pageDescription = 'Nothing technology: phones, audio and accessories designed to bring joy back to the everyday.';
+
+  const heroData = {
+    title: 'Bring joy back to the everyday',
+    dimensions: {
+      mobile: { width: 320, height: 568 },
+      tablet: { width: 744, height: 993 },
+      desktop: { width: 1260, height: 720 }
+    },
+    sources: {
+      mobile: 'Hero-Mobile',
+      tablet: 'Hero-Tablet',
+      desktop: 'Hero-Desktop'
+    }
+  };
+
+  const products = [
+    {
+      title: 'Phone (1)',
+      image: 'Whitenothing',
+      modifier: 'phone',
+      intro: 'Designed with instinct, to bring joy back to the everyday.',
+      description: 'Through the Glyph Interface, a perfected OS and exceptional dual camera. All startlingly fast.',
+      price: '$ 499.00',
+      sizes: productSizes
+    },
+    {
+      title: 'Ear (2)',
+      image: 'Buds',
+      modifier: 'ear',
+      description: 'Perfecting the path from artist to ear. So that music sounds just as it was intended.',
+      price: '$ 149.00',
+      sizes: productSizes
+    },
+    {
+      title: 'Ear (stick)',
+      image: 'StickItem',
+      description: 'Tech you can’t feel. Leaving just space for sound to come to life. Powered by custom sound technology.',
+      price: '$ 119.00',
+      sizes: productSizes
+    }
+  ];
+
+  const categories = [
+    {
+      title: 'All products',
+      photos: [
+        makePhoto('wide', { mobile: 'Parrots-Mobile', tablet: 'Parrot-Tablet', desktop: 'Parrots-Desktop' }),
+        makePhoto('narrow', { mobile: 'EarOpen-Mobile', tablet: 'EarOpen-Tablet', desktop: 'EarOpen-Desktop' })
+      ]
+    },
+    {
+      title: 'Audio',
+      photos: [
+        makePhoto('narrow', { mobile: 'Ear-Mobile', tablet: 'Ear-Tablet', desktop: 'Ear-Desktop' }),
+        makePhoto('wide', { mobile: 'Stick-Mobile', tablet: 'Stick-Tablet', desktop: 'Stick-Desktop' })
+      ]
+    },
+    {
+      title: 'Accessories',
+      photos: [
+        makePhoto('wide', { mobile: 'Nothing1-phone', tablet: 'Nothing1-tablet', desktop: 'Nothing1-Desktop' }),
+        makePhoto('narrow', { mobile: 'Charge-Mobile', tablet: 'Charge-Tablet', desktop: 'Charge-Desktop' })
+      ]
+    }
+  ];
+
+  const aboutParagraphs = [
+    'We’re a London-based tech company on a mission to remove barriers between people and technology.',
+    'To do this, we’re crafting intuitive, flawlessly connected products that improve our lives without getting in the way.',
+    'No confusing tech-speak. No silly product names. Just artistry, passion and trust. And products we’re proud to share with our friends and family. Simple.',
+    'Because beautiful tech shouldn’t be complicated.'
+  ];
