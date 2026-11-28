@@ -1,0 +1,66 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+@function grid-val($key) {
+  @return map.get($grid, $key);
+}
+
+.o-container {
+  --grid-margin: #{grid-val(mobile-margin)};
+
+  width: 100%;
+  max-width: grid-val(max-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+
+  @include mq(tablet) {
+    --grid-margin: #{grid-val(tablet-margin)};
+  }
+
+  @include mq(desktop) {
+    --grid-margin: #{grid-val(desktop-margin)};
+  }
+}
+
+.o-grid {
+  --grid-columns: #{grid-val(mobile-columns)};
+  --grid-gutter: #{grid-val(mobile-gutter)};
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+
+  @include mq(tablet) {
+    --grid-columns: #{grid-val(tablet-columns)};
+    --grid-gutter: #{grid-val(tablet-gutter)};
+  }
+
+  @include mq(desktop) {
+    --grid-columns: #{grid-val(desktop-columns)};
+    --grid-gutter: #{grid-val(desktop-gutter)};
+  }
+}
+
+.o-grid--debug {
+  $debug-stripe: rgb(255 0 85 / 14%);
+
+  --col-span: calc((100% + var(--grid-gutter)) / var(--grid-columns));
+  --col-width: calc(var(--col-span) - var(--grid-gutter));
+
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to right,
+      $debug-stripe 0,
+      $debug-stripe var(--col-width),
+      transparent var(--col-width),
+      transparent var(--col-span)
+    );
+  }
+}
