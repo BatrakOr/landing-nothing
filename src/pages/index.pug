@@ -1,0 +1,14 @@
+extends ../layouts/main
+include ../mixins/pictures
+include ../mixins/cards
+block variables
+  include ../data/navigation
+  include ../data/home
+block content
+  include ../components/sections/hero
+  main.c-main
+    include ../components/sections/recommended
+    include ../components/sections/categories
+    include ../components/sections/banner
+    include ../components/sections/about
+    include ../components/footer
