@@ -1,0 +1,30 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use '../1-settings/tokens' as *;
+
+@mixin mq($breakpoint) {
+  $named-width: map.get($breakpoints, $breakpoint);
+
+  @if $named-width {
+    @media (min-width: $named-width) {
+      @content;
+    }
+  } @else if meta.type-of($breakpoint) == 'number' {
+    @media (min-width: $breakpoint) {
+      @content;
+    }
+  } @else {
+    @error "Unknown breakpoint: #{$breakpoint}";
+  }
+}
+
+@mixin focus-ring {
+  $ring-color: map.get($colors, ink);
+  $ring-width: 2px;
+  $ring-offset: 4px;
+
+  &:focus-visible {
+    outline: $ring-width solid $ring-color;
+    outline-offset: $ring-offset;
+  }
+}
