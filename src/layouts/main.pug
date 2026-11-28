@@ -1,0 +1,24 @@
+block variables
+
+-
+  const faviconHref = 'data:image/svg+xml,%3Csvg%20xmlns=\'http://www.w3.org/2000/svg\'%20viewBox=\'0%200%2032%2032\'%3E%3Crect%20width=\'32\'%20height=\'32\'%20rx=\'8\'%20fill=\'%23292929\'/%3E%3Ccircle%20cx=\'16\'%20cy=\'16\'%20r=\'7\'%20stroke=\'%23fff\'%20stroke-width=\'2\'%20fill=\'none\'/%3E%3C/svg%3E';
+  const fontsHref = 'https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400&display=swap';
+  const mainStylesHref = '/src/styles/main.scss';
+
+doctype html
+html.c-page(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    meta(name='description', content=pageDescription)
+    title= pageTitle
+
+    link(rel='icon', type='image/svg+xml', href=faviconHref)
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(rel='stylesheet', href=fontsHref)
+    link(rel='stylesheet', href=mainStylesHref)
+
+  body#top.c-page__body
+    block content
+    include ../components/menu
