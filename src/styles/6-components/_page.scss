@@ -1,0 +1,58 @@
+@use '../2-tools/mixins' as *;
+
+.c-page {
+  $space-96: 96px;
+  $space-120: 120px;
+
+  &__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+  }
+
+  &__section {
+    margin-top: 64px;
+
+    @include mq(tablet) {
+      margin-top: $space-120;
+    }
+
+    &--categories {
+      margin-top: $space-96;
+
+      @include mq(tablet) {
+        margin-top: $space-120;
+      }
+
+      @include mq(desktop) {
+        margin-top: 128px;
+      }
+    }
+
+    &--after-banner {
+      margin-top: 48px;
+
+      @include mq(tablet) {
+        margin-top: 56px;
+      }
+    }
+
+    &--contacts {
+      margin-top: 104px;
+      padding-bottom: 64px;
+
+      @include mq(tablet) {
+        margin-top: $space-120;
+        padding-bottom: $space-120;
+      }
+    }
+  }
+
+  &__banner {
+    margin-top: $space-96;
+
+    @include mq(tablet) {
+      margin-top: $space-120;
+    }
+  }
+}

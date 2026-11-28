@@ -1,0 +1,54 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+
+.c-field {
+  $surface-bg: map.get($colors, surface);
+  $placeholder-color: map.get($colors, placeholder);
+  $ink-color: map.get($colors, ink);
+  $hover-ring: inset 0 0 0 1px map.get($colors, input-hover-border);
+  $focus-ring: inset 0 0 0 1px $ink-color;
+  $error-ring: inset 0 0 0 1px map.get($colors, error);
+
+  &__control {
+    width: 100%;
+    height: 48px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: map.get($radii, control);
+    background-color: $surface-bg;
+    box-shadow: none;
+    color: $placeholder-color;
+    font-family: $font-body;
+    font-size: 14px;
+    line-height: 1.4;
+    outline: none;
+
+    &::placeholder {
+      color: $placeholder-color;
+      opacity: 1;
+    }
+
+    &:not(:placeholder-shown) {
+      box-shadow: none;
+      color: $ink-color;
+    }
+
+    &:hover {
+      box-shadow: $hover-ring;
+    }
+
+    &:focus-visible {
+      box-shadow: $focus-ring;
+      color: $ink-color;
+    }
+
+    &:user-invalid {
+      box-shadow: $error-ring;
+    }
+
+    &--textarea {
+      height: 148px;
+      resize: vertical;
+    }
+  }
+}

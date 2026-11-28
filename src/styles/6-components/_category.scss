@@ -1,0 +1,60 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-category {
+  $img-h-mobile: 130px;
+  $img-h-tablet: 184px;
+  $img-h-desktop: 324px;
+  $radius-mobile: map.get($radii, image);
+  $radius-tablet: map.get($radii, square);
+
+  &__image {
+    width: 100%;
+    height: $img-h-mobile;
+    border-radius: $radius-mobile;
+    object-fit: cover;
+    object-position: center;
+
+    @include mq(tablet) {
+      height: $img-h-tablet;
+      border-radius: $radius-tablet;
+    }
+
+    @include mq(desktop) {
+      height: $img-h-desktop;
+    }
+  }
+
+  &__media--wide {
+    @include mq(tablet) {
+      grid-column: span 4;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 8;
+    }
+  }
+
+  &__media--narrow {
+    @include mq(tablet) {
+      grid-column: span 2;
+    }
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+
+  &__title {
+    margin-top: 16px;
+    font-family: $font-heading;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include mq(tablet) {
+      font-size: 24px;
+    }
+  }
+}

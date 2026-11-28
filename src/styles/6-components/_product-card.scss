@@ -1,0 +1,81 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-product-card {
+  $desktop-text-max: 280px;
+  $card-radius: map.get($radii, image);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  &__image {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: $card-radius;
+  }
+
+  &__image-file {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    &--phone {
+      height: 150%;
+      object-position: 50% 2%;
+    }
+
+    &--ear {
+      width: 128.2%;
+      height: 102.14%;
+      max-width: none;
+      transform: translateX(-9.7%);
+    }
+  }
+
+  &__title {
+    margin-top: 24px;
+    font-family: $font-heading;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include mq(desktop) {
+      max-width: $desktop-text-max;
+    }
+  }
+
+  &__desc {
+    margin-top: 8px;
+    font-family: $font-body;
+    font-size: 16px;
+    line-height: 1.4;
+
+    @include mq(desktop) {
+      max-width: $desktop-text-max;
+    }
+  }
+
+  &__intro {
+    @include mq(desktop) {
+      display: none;
+    }
+  }
+
+  &__price {
+    margin-top: auto;
+    padding-top: 12px;
+    font-family: $font-heading;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include mq(desktop) {
+      max-width: $desktop-text-max;
+    }
+  }
+}

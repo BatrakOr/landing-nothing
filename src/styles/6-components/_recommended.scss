@@ -1,0 +1,22 @@
+@use '../2-tools/mixins' as *;
+
+.c-recommended {
+  $row-gap-mobile: 40px;
+  $row-gap-tablet: 56px;
+
+  &__grid {
+    row-gap: $row-gap-mobile;
+
+    @include mq(tablet) {
+      row-gap: $row-gap-tablet;
+    }
+  }
+
+  &__item {
+    grid-column: 1 / -1;
+
+    @include mq(desktop) {
+      grid-column: span 4;
+    }
+  }
+}

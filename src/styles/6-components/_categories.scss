@@ -1,0 +1,44 @@
+@use '../2-tools/mixins' as *;
+
+.c-categories {
+  $space-mobile: 40px;
+  $space-tablet: 56px;
+
+  &__heading {
+    grid-column: 1 / -1;
+
+    @include mq(tablet) {
+      grid-column: 1 / 6;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / 8;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-mobile;
+
+    @include mq(tablet) {
+      gap: $space-tablet;
+    }
+  }
+
+  &__footer {
+    margin-top: $space-mobile;
+
+    @include mq(tablet) {
+      margin-top: $space-tablet;
+    }
+  }
+
+  &__button {
+    grid-column: 1 / -1;
+
+    @include mq(desktop) {
+      grid-column: 1 / 5;
+    }
+  }
+}

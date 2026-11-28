@@ -1,0 +1,77 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-contacts {
+  $label-color: map.get($colors, muted);
+  $value-color: map.get($colors, contact-ink);
+  $field-gap: 16px;
+  $list-gap: 24px;
+
+  &__grid {
+    row-gap: 48px;
+
+    @include mq(tablet) {
+      row-gap: 80px;
+    }
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+
+    @include mq(desktop) {
+      grid-column: 1 / 6;
+    }
+  }
+
+  &__field + &__field {
+    margin-top: $field-gap;
+  }
+
+  &__submit {
+    margin-top: 32px;
+  }
+
+  &__info {
+    grid-column: 1 / -1;
+    font-style: normal;
+
+    @include mq(tablet) {
+      grid-column: 1 / 5;
+    }
+
+    @include mq(desktop) {
+      grid-column: 7 / 13;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $list-gap;
+  }
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  &__label {
+    color: $label-color;
+    font-family: $font-heading;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  &__value {
+    color: $value-color;
+    font-family: $font-body;
+    font-size: 16px;
+    line-height: 1.4;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}

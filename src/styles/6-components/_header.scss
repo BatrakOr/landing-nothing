@@ -1,0 +1,114 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-header {
+  $ink-color: map.get($colors, ink);
+  $icon-mobile: 24px;
+  $icon-tablet: 32px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 24px;
+
+    @include mq(tablet) {
+      padding-block: 32px;
+    }
+  }
+
+  &__logo {
+    display: block;
+    width: 125px;
+    height: 16px;
+    color: $ink-color;
+
+    @include mq(tablet) {
+      width: 172px;
+      height: 24px;
+    }
+  }
+
+  &__logo-img {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mq(tablet) {
+      gap: 32px;
+    }
+  }
+
+  &__phone,
+  &__menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: $icon-mobile;
+    height: $icon-mobile;
+    color: $ink-color;
+
+    @include mq(tablet) {
+      width: $icon-tablet;
+      height: $icon-tablet;
+    }
+  }
+
+  &__phone {
+    @include mq(desktop) {
+      &:hover,
+      &:focus-visible {
+        width: auto;
+        gap: 8px;
+      }
+
+      &:hover .c-header__phone-text,
+      &:focus-visible .c-header__phone-text {
+        display: block;
+      }
+    }
+  }
+
+  &__phone-text {
+    display: none;
+    font-family: $font-phone;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__phone-icon,
+  &__menu-icon {
+    flex: 0 0 auto;
+    width: $icon-mobile;
+    height: $icon-mobile;
+
+    @include mq(tablet) {
+      width: $icon-tablet;
+      height: $icon-tablet;
+    }
+  }
+
+  &__menu {
+    @include mq(desktop) {
+      &:hover .c-header__burger-bar--top,
+      &:focus-visible .c-header__burger-bar--top {
+        width: 13px;
+      }
+
+      &:hover .c-header__burger-bar--bottom,
+      &:focus-visible .c-header__burger-bar--bottom {
+        width: 9px;
+      }
+    }
+  }
+}

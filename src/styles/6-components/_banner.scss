@@ -1,0 +1,26 @@
+@use '../2-tools/mixins' as *;
+
+.c-banner {
+  $h-mobile: 200px;
+  $h-tablet: 400px;
+  $h-desktop: 460px;
+
+  width: 100%;
+  overflow: hidden;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: $h-mobile;
+    object-fit: cover;
+    object-position: center;
+
+    @include mq(tablet) {
+      height: $h-tablet;
+    }
+
+    @include mq(desktop) {
+      height: $h-desktop;
+    }
+  }
+}

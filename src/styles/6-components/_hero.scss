@@ -1,0 +1,72 @@
+@use 'sass:map';
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-hero {
+  $h-mobile: 568px;
+  $h-tablet: 993px;
+  $h-desktop: 720px;
+
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: $h-mobile;
+  padding-bottom: 40px;
+
+  @include mq(tablet) {
+    min-height: $h-tablet;
+    padding-bottom: 65px;
+  }
+
+  @include mq(desktop) {
+    min-height: $h-desktop;
+    padding-bottom: 92px;
+  }
+
+  &__header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__title {
+    $title-mobile: 36px;
+    $title-tablet: 48px;
+    $title-desktop: 56px;
+
+    grid-column: 1 / -1;
+    color: map.get($colors, ink);
+    font-family: $font-heading;
+    font-size: $title-mobile;
+    font-weight: 700;
+    line-height: 1;
+
+    @include mq(tablet) {
+      grid-column: 1 / 5;
+      font-size: $title-tablet;
+    }
+
+    @include mq(desktop) {
+      grid-column: 1 / 7;
+      font-size: $title-desktop;
+    }
+  }
+}

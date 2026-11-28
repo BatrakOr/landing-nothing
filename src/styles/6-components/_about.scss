@@ -1,0 +1,49 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-about__title {
+  $mobile-gap: 24px;
+
+  grid-column: 1 / -1;
+  margin-bottom: $mobile-gap;
+
+  @include mq(tablet) {
+    grid-column: 1 / 4;
+    margin-bottom: 0;
+  }
+
+  @include mq(desktop) {
+    grid-column: 1 / 7;
+  }
+}
+
+.c-about__content {
+  grid-column: 1 / -1;
+
+  @include mq(tablet) {
+    grid-column: 4 / 7;
+  }
+
+  @include mq(desktop) {
+    grid-column: 7 / 13;
+  }
+}
+
+.c-about__paragraph {
+  $mobile-offset: -1px;
+  $spaced-top: 23px;
+
+  margin-bottom: $mobile-offset;
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 1.4;
+
+  @include mq(tablet) {
+    margin-bottom: 0;
+  }
+
+  &:nth-child(2),
+  &:nth-child(4) {
+    margin-top: $spaced-top;
+  }
+}

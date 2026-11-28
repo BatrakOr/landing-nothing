@@ -1,0 +1,29 @@
+@use '../1-settings/tokens' as *;
+@use '../2-tools/mixins' as *;
+
+.c-section {
+  &__title {
+    $gap-mobile: 44px;
+    $gap-tablet: 52px;
+    $gap-desktop: 55px;
+    $size-mobile: 32px;
+    $size-tablet: 40px;
+    $size-desktop: 48px;
+
+    margin-bottom: $gap-mobile;
+    font-family: $font-heading;
+    font-size: $size-mobile;
+    font-weight: 700;
+    line-height: 1;
+
+    @include mq(tablet) {
+      margin-bottom: $gap-tablet;
+      font-size: $size-tablet;
+    }
+
+    @include mq(desktop) {
+      margin-bottom: $gap-desktop;
+      font-size: $size-desktop;
+    }
+  }
+}
